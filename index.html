@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b11">
+<title>حكايتنا ♡ | 5 شهور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--pink:#e78eae;--light:#ffd3e1;--bg:#100b11}
+body{
+ margin:0;background:var(--bg);color:white;
+ font-family:Cairo,sans-serif;text-align:center;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at top,#63283e 0%,transparent 65%),
+ radial-gradient(ellipse at bottom,#291326 0%,transparent 70%);
+}
+button{
+ font-family:inherit;cursor:pointer;border:0;
+ color:white;background:linear-gradient(120deg,#a73e69,#e78eae);
+ padding:12px 25px;border-radius:30px;font-size:15px;
+ font-weight:bold;margin:8px;transition:.25s;
+ box-shadow:0 5px 20px #e78eae30;
+}
+button:active{transform:scale(.95)}
+button.secondary{background:#ffffff12;border:1px solid #ffffff30}
+main{max-width:520px;margin:auto;padding:22px 17px 55px}
+.screen{display:none;animation:appear .6s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.top{font-size:12px;letter-spacing:3px;color:var(--pink);margin:20px}
+h1{font-size:32px;line-height:1.7}
+h2{color:var(--light);font-size:23px}
+p{line-height:2.2;color:#e7dce2}
+.heart{font-size:75px;color:#ed9fbc;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.card{
+ background:#ffffff0b;border:1px solid #ffffff1b;
+ border-radius:22px;padding:22px;margin:16px 0;
+ box-shadow:0 12px 35px #0003;
+}
+.line{height:2px;width:55px;background:var(--pink);margin:20px auto}
+.small{font-size:12px;color:#c9a6b7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reason,.secret{
+ background:#ffffff0c;border:1px solid #ffffff20;
+ border-radius:18px;padding:18px 8px;min-height:95px;
+ color:white;font-family:inherit;font-size:14px;
+}
+.reason span{display:block;font-size:26px;margin-bottom:8px}
+.reveal{color:var(--light);line-height:2;margin-top:12px}
+input{
+ width:100%;padding:14px;border-radius:15px;
+ border:1px solid #ffffff30;background:#ffffff10;
+ color:white;font-family:inherit;text-align:center;
+ margin:10px 0;font-size:16px;outline:none;
+}
+input::placeholder{color:#bda8b2}
+.answer{
+ display:block;width:100%;margin:10px 0;
+ background:#ffffff10;border:1px solid #ffffff25;
+}
+.answer:hover{background:#a73e69}
+#typed{font-size:18px;color:#ffd3e1;min-height:100px;line-height:2.3}
+.counter{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+ margin:20px 0;
+}
+.counter div{background:#ffffff10;border-radius:16px;padding:13px 5px}
+.counter strong{display:block;font-size:25px;color:#f5a8c5}
+.counter span{font-size:11px;color:#cbb8c1}
+.envelope{
+ font-size:85px;cursor:pointer;transition:.4s;
+ display:inline-block;margin:20px;
+}
+.envelope:hover{transform:scale(1.12) rotate(-5deg)}
+.hidden{display:none!important}
+.footer{font-size:11px;color:#a58d99;margin-top:35px}
+.heart-float{
+ position:fixed;bottom:-30px;pointer-events:none;
+ color:#e78eae;opacity:.65;animation:float 7s linear forwards;
+ z-index:0
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#71364e;padding:12px 20px;border-radius:20px;
+ display:none;z-index:10;width:max-content;max-width:90%;
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<main>
+
+<!-- البداية -->
+<section class="screen active" id="s0">
+<div class="top">A SPECIAL DAY · 27 NOVEMBER</div>
+<div style="height:35px"></div>
+<div class="heart">♥</div>
+<h1>5 شهور<br>من حكايتنا ♡</h1>
+<p>في يوم مميز زي ده، حبيت أعملك حاجة مختلفة...</p>
+<p>مش هدية عادية، دي شوية كلام من قلبي ليكي.</p>
+<button onclick="go(1)">افتحي مفاجأتك ♥</button>
+<div class="footer">MADE WITH LOVE ♡</div>
+</section>
+
+<!-- المقدمة -->
+<section class="screen" id="s1">
+<div class="top">OUR STORY</div>
+<h1>تخيلي بقى...</h1>
+<div class="card">
+<p>عدّى 5 شهور على أحلى بداية، 5 شهور فيهم كلام .</p>
+<p>وكل يوم بيعدّي بيأكدلي إن وجودك في حياتي اهم من وجودي انا اصلا فيها والله وزعل وخناق وحب واتولد فيهم محمد جديد والله شكرا بجد ي جنون.</p>
+</div>
+<div class="heart">♡</div>
+<button onclick="go(2)">نشوف عدّاد حكايتنا</button>
+</section>
+
+<!-- العداد -->
+<section class="screen" id="s2">
+<div class="top">OUR TIME TOGETHER</div>
+<h2>عدّى قد إيه من حكايتنا؟</h2>
+<div class="card">
+<div class="counter">
+<div><strong id="days">0</strong><span>يوم</span></div>
+<div><strong id="hours">0</strong><span>ساعة</span></div>
+<div><strong id="minutes">0</strong><span>دقيقة</span></div>
+</div>
+<p>بدأت حكايتنا يوم 27 يونيو 2026</p>
+<p class="small">وكل لحظة فيها ليها مكان عندي ♡</p>
+</div>
+<button onclick="go(3)">افتحي الجواب</button>
+</section>
+
+<!-- الظرف -->
+<section class="screen" id="s3">
+<div class="top">A LETTER FOR YOU</div>
+<h1>جواب ليكي من القلب ي حته من القلب</h1>
+<p>م كلام احساس وربي...</p>
+<div class="envelope" onclick="openLetter()">💌</div>
+<div class="card hidden" id="letter">
+<h2>إلى أجمل صدفة ❤️</h2>
+<p>
+مش عارف أبدأ منين، بس عارف إن وجودك فرق معايا او م فرق معايا لا هوا غيرني هوا خلق محمد جديد والله خالص بجد.
+<br>
+بحبك انت بحبك زي ما انت بحب كل تفاصيلك بحب اختلافك بحب انك خلتيني عني شغف ان ابقي مختلف بحب ادبك بحبك بجد بجد.
+<br>
+أنا قلبي بيقول كتير والله بس الوقت م معانا قبل ما الخرا يفصل عايز اخلصص.
+<br><br>
+وف النهايه انت م مجرد شخص ف حياتي، انت حياتي اللي نفسي اكملها للنهاية.
+</p>
+</div>
+<button onclick="go(4)">عندي 5 أسباب ليكي</button>
+</section>
+
+<!-- الأسباب -->
+<section class="screen" id="s4">
+<div class="top">5 REASONS</div>
+<h1>خمس حاجات بحبها فيكي</h1>
+<p>اضغطي على كل قلب واعرفيها ♥</p>
+<div class="grid">
+<button class="reason" onclick="reason(this,0)"><span>♡</span>الأولي</button>
+<button class="reason" onclick="reason(this,1)"><span>♡</span>التانية</button>
+<button class="reason" onclick="reason(this,2)"><span>♡</span>التالتة</button>
+<button class="reason" onclick="reason(this,3)"><span>♡</span>الرابعة</button>
+<button class="reason" onclick="reason(this,4)"><span>♡</span>الخامسة</button>
+</div>
+<div class="card hidden" id="reasonText"></div>
+<button onclick="go(5)">نلعب لعبة صغيرة؟</button>
+</section>
+
+<!-- اللعبة -->
+<section class="screen" id="s5">
+<div class="top">A LITTLE GAME</div>
+<h1>سؤال صغير ليكي ♡</h1>
+<div class="card">
+<h2 id="question">ايه اللي نفسك فيه او بمعني يعني يحصل بينا؟</h2>
+<div id="answers">
+<button class="answer" onclick="choose(0)">قولي ف الشات</button>
+<button class="answer" onclick="choose(1)">قولي ف المحادثه</button>
+<button class="answer" onclick="choose(2)">لا دي فاضيه عشان معرفش غير الاتنين دول 😂</button>
+</div>
+<p id="gameResult"></p>
+</div>
+<button onclick="go(6)">في رسائل مستخبية!</button>
+</section>
+
+<!-- الرسائل المخفية -->
+<section class="screen" id="s6">
+<div class="top">SECRET MESSAGES</div>
+<h1>قلوب مخبية ليكي</h1>
+<p>اضغطي على كل قلب عشان تكتشفي رسالته.</p>
+<div class="grid">
+<button class="secret" onclick="secret(this,0)">💗<br>افتحيني</button>
+<button class="secret" onclick="secret(this,1)">💗<br>افتحيني</button>
+<button class="secret" onclick="secret(this,2)">💗<br>افتحيني</button>
+<button class="secret" onclick="secret(this,3)">💗<br>افتحيني</button>
+</div>
+<div id="secretText" class="card hidden"></div>
+<button onclick="go(7)">لما تزعلي مني...</button>
+</section>
+
+<!-- الصلح -->
+<section class="screen" id="s7">
+<div class="top">A MESSAGE FOR YOU</div>
+<div class="heart">♡</div>
+<h1>لما تزعلي مني</h1>
+<div class="card">
+<p>
+عايزك تعرفي إن زعلك مش حاجة بسيطة عندي زعلك بجد فارق معايا اويي واخاف عليه اوي واتمني يعني انت كمان تبقي كدهه.
+<br><br>
+ولو في يوم ضايقتك من غير قصد، ف حقك عليا ي حته مني بجد.
+<br><br>
+م عايز برضو حته ان اي حاجه بينا حد يطلع غلطان وحد صح لاا، عايزنا نفضل نفهم بعض ونحل أي حاجة سوا عشان الغلط ميتكررش والصح يدومم.
+<br><br>
+انت غالية عندي، وده مش كلام وبس دا شعور واحساس هيدوم طول العمر ي عمريي.
+</p>
+</div>
+<button onclick="go(8)">رسالة أخيرة ❤️</button>
+</section>
+
+<!-- الكتابة -->
+<section class="screen" id="s8">
+<div class="top">FROM MY HEART</div>
+<h1>في كلام كتير جوايا...</h1>
+<div class="card">
+<p id="typed"></p>
+</div>
+<button onclick="go(9)">آخر صفحة في حكايتنا</button>
+</section>
+
+<!-- النهاية -->
+<section class="screen" id="s9">
+<div class="top">HAPPY 5 MONTHS</div>
+<div class="heart">♥</div>
+<h1>كل 5 شهور وإحنا سوا</h1>
+<div class="line"></div>
+<div class="card">
+<h2>عندي سؤال ليكي...</h2>
+<p>مستعدة ف يوم تبقي مراتيييييي؟</p>
+<button onclick="finalAnswer(true)">أكيد ❤️</button>
+<button class="secondary" onclick="finalAnswer(false)">عايزة أقولك حاجة</button>
+<p id="finalResult"></p>
+</div>
+<div class="card">
+<h2>بحبك ي أجمل واحدة ♡</h2>
+<p>5 شهور فاتوا، ولسه أجمل كلام عندي ليكي.</p>
+<div class="number" style="font-size:55px;color:#ed9fbc">∞</div>
+<p>مش عايز للحكاية دي نهاية.</p>
+</div>
+<button onclick="go(0)">نرجع نعيشها من الأول ♡</button>
+<div class="footer">27 · 06 · 2026 — FOREVER IN MY HEART</div>
+</section>
+
+</main>
+
+<script>
+// التنقل
+function go(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(n===8)startTyping();
+}
+
+// العداد: 27 يونيو 2026
+function updateCounter(){
+ const start=new Date(2026,5,27);
+ let diff=Math.max(0,new Date()-start);
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff/3600000)%24;
+ document.getElementById('minutes').textContent=Math.floor(diff/60000)%60;
+}
+updateCounter();
+setInterval(updateCounter,10000);
+
+// الجواب
+function openLetter(){
+ document.getElementById('letter').classList.remove('hidden');
+}
+
+// الأسباب الخمسة
+const reasons=[
+"طبعا بموت فيكي كلك ع بعضك بس ادينا بنتكلم وبقولك المميز واصلا كلك مميز.",
+"بحب طريقتك ف الكلام كده بحس انك لا لا مختلفه وبحب ادبك واهتماماتك المختلفه اللي تخلي اي حد يتمناكك.",
+"بحب انك غيرتينييي اوييي وغيرتييي تفكيرييي اويي للاحسن بجد.",
+"بحب كده ان انا ف حياتي حد مخليني شخص مختلف فاهمهههه.",
+"بحبك إنت م محتاج سبب معين عشان احبك عشانه اصلاا.",
+];
+function reason(btn,i){
+ document.getElementById('reasonText').classList.remove('hidden');
+ document.getElementById('reasonText').innerHTML=
+ "<h2>السبب رقم "+(i+1)+" ♥</h2><p>"+reasons[i]+"</p>";
+}
+
+// اللعبة
+let gameCount=0;
+function choose(n){
+ const messages=[
+ "يلا خلصي وطيري ع الشااتتت",
+ "يلا خلصي وطيري ع الشاتت.",
+ "يلا خلصي وطيري ع الشاتتتت",
+ ];
+ document.getElementById('gameResult').textContent=messages[n];
+ document.getElementById('answers').innerHTML=
+ '<p>شطوررررر</p>';
+}
+
+// الرسائل المخفية
+const secrets=[
+"م لاحق اكتب اي حاجه وربنا عشان الخرا النت بس يلا هحاولللللللل.",
+"وجودك في حياتي من الحاجات اللي أنا نفسي تكمل والله.",
+"مش لازم يكون فيه مناسبة عشان أقولك إنك غالية انت كده كده عارفه.",
+"نفسي كل يوم جديد يكون فيه سبب يخلينا نقرب اكتر يكون فيه حاجه جديده نعيشها سوا لان انت بجد اي حاجه مكاني بتفرحني بجدددد حتي لو خناقه."
+];
+function secret(btn,i){
+ document.getElementById('secretText').classList.remove('hidden');
+ document.getElementById('secretText').innerHTML=
+ '<h2>رسالة ليكي 💗</h2><p>'+secrets[i]+'</p>';
+ btn.textContent="♥ اتفتحت";
+}
+
+// الكتابة حرف حرف
+let typingStarted=false;
+function startTyping(){
+ if(typingStarted)return;
+ typingStarted=true;
+ const message="عارفة؟ أنا مبسوط إننا وصلنا لليوم ده. خمس شهور من اجمل ايام حياتي والله لو مكانوش الاجمل يعني، ولسه عندي كلام كتير نفسي أقولهولك، وحاجاات كتير نفسي نعيشها سوا. أتمنى نفضل دايمًا مع بعض، ونفضل سبب ف تغيير  بعض للاحسن. كل 5 شهور وانت أجمل حاجة ف حياتي بحبك ي جنون ❤️";
+ const el=document.getElementById('typed');
+ let i=0;
+ function write(){
+  if(i<message.length){
+   el.textContent+=message.charAt(i++);
+   setTimeout(write,65);
+  }
+ }
+ write();
+}
+
+// النهاية
+function finalAnswer(yes){
+ document.getElementById('finalResult').textContent=yes?
+ "غصب عنك اصلا 😂❤️":
+ "أنا سمعاك، قوليلي كل اللي ف قلبك.. يهمني أسمعك اوييي ف الشاتت هااا ♡";
+}
+
+// القلوب المتحركة
+function makeHeart(){
+ const h=document.createElement('div');
+ h.className='heart-float';
+ h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(12+Math.random()*20)+'px';
+ h.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(makeHeart,800);
+</script>
+</body>
+</html>
